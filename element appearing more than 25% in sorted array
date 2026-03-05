@@ -1,0 +1,23 @@
+class Solution {
+    public int findSpecialInteger(int[] arr) {
+        int n = arr.length;
+        int[] candidates = {
+            arr[n / 4],
+            arr[n / 2],
+            arr[(3 * n) / 4]
+            };
+
+            for(int candidate : candidates){
+                int count=0;
+                for(int num : arr){
+                    if(num == candidate){
+                        count++;
+                        }
+                      }
+                if(count > n / 4){
+                return candidate;
+               }
+           }
+           return -1;
+    }
+}
