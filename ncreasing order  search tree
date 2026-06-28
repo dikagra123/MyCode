@@ -1,0 +1,18 @@
+class Solution {
+    TreeNode dummy = new TreeNode(-1);
+    TreeNode current = dummy;
+    public TreeNode increasingBST(TreeNode root) {
+        inorder(root);
+        return dummy.right;
+    }
+    private void inorder(TreeNode node){
+        if(node==null)return ;
+
+        inorder(node.left);
+        node.left=null;
+        current.right=node;
+        current=node;
+
+        inorder(node.right);
+    }
+}
